@@ -154,6 +154,28 @@ const NOTIFICATION_MESSAGES = {
     trafficUsed: ({ usedGb, limitGb, percent, threshold }) =>
       `Usados ${usedGb} GB de ${limitGb} GB este mes (${percent}% ≥ ${threshold}%)`,
     testMessage: 'Este es un mensaje de prueba de CF Server Monitor.'
+  },
+  vi: {
+    events: {
+      notification: 'Thông báo',
+      offline: 'Cảnh báo nút ngoại tuyến',
+      recovered: 'Nút đã khôi phục',
+      resourceAlert: 'Cảnh báo tải tài nguyên',
+      resourceRecovered: 'Tài nguyên đã phục hồi',
+      trafficAlert: 'Cảnh báo lưu lượng hàng tháng',
+      expiring: 'Nhắc nhở hết hạn máy chủ',
+      renewed: 'Máy chủ tự động gia hạn',
+      test: 'Thông báo thử nghiệm'
+    },
+    metrics: { netIn: 'Tốc độ tải xuống', netOut: 'Tốc độ tải lên', netTotal: 'Tổng tốc độ', tcpConn: 'Kết nối TCP', udpConn: 'Kết nối UDP' },
+    invalidTime: 'Thời gian không hợp lệ',
+    noReport: 'Không có báo cáo',
+    lastReport: time => `Báo cáo cuối: ${time}`,
+    renewedUntil: date => `Hết hạn mới ${date}`,
+    daysLeft: days => `Còn ${days} ngày`,
+    trafficUsed: ({ usedGb, limitGb, percent, threshold }) =>
+      `Đã dùng ${usedGb} GB / ${limitGb} GB trong tháng này (${percent}% ≥ ${threshold}%)`,
+    testMessage: 'Đây là tin nhắn thử nghiệm từ CF Server Monitor.'
   }
 };
 

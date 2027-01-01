@@ -32,11 +32,15 @@ test('setLanguage loads a locale on demand and updates translations', async () =
 
   assert.equal(await i18n.setLanguage('fr'), true)
   assert.equal(i18n.t('theme'), 'Thème')
+
+  assert.equal(await i18n.setLanguage('vi'), true)
+  assert.equal(i18n.getLanguage(), 'vi')
+  assert.equal(i18n.t('theme'), 'Giao diện')
 })
 
 test('setLanguage rejects unknown languages without changing the current one', async () => {
   assert.equal(await i18n.setLanguage('ko'), false)
-  assert.equal(i18n.getLanguage(), 'fr')
+  assert.equal(i18n.getLanguage(), 'vi')
 })
 
 test('applyDefaultLanguage respects saved, site, and browser language preferences', async (t) => {
@@ -45,6 +49,7 @@ test('applyDefaultLanguage respects saved, site, and browser language preference
     { name: 'first visit loads a traditional Chinese site language', site: 'zh-TW', browser: 'en-US', expected: 'zh-TW', theme: '主題' },
     { name: 'automatic site language follows the browser', site: 'auto', browser: 'ja-JP', expected: 'ja', theme: 'テーマ' },
     { name: 'missing site language follows the browser', browser: 'fr-FR', expected: 'fr', theme: 'Thème' },
+    { name: 'browser Vietnamese loads the Vietnamese locale', site: 'auto', browser: 'vi-VN', expected: 'vi', theme: 'Giao diện' },
     { name: 'unknown browser language falls back to English', site: 'auto', browser: 'de-DE', expected: 'en', theme: 'Theme' },
     { name: 'saved language overrides the site language', stored: 'en', site: 'zh', browser: 'ja-JP', expected: 'en', theme: 'Theme' },
     { name: 'saved automatic preference follows the browser', stored: 'auto', site: 'zh', browser: 'zh-HK', expected: 'zh-TW', theme: '主題' },

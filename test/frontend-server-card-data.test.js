@@ -72,7 +72,7 @@ test('server card distinguishes no samples from a failed probe', async () => {
     assert.doesNotMatch(emptyBucket.threeNetDetails.value[0].points[0].pingTooltip, /Offline/)
     assert.equal(emptyBucket.threeNetDetails.value[0].points[0].pingColor, 'rgba(255, 255, 255, 0.08)')
 
-    for (const [lang, text] of [['zh', '无样本'], ['zh-TW', '無樣本'], ['ja', 'サンプルなし']]) {
+    for (const [lang, text] of [['zh', '无样本'], ['zh-TW', '無樣本'], ['ja', 'サンプルなし'], ['vi', 'Không có mẫu']]) {
       assert.equal(await setLanguage(lang), true)
       assert.equal(noSample.formatPingValue(null, null), text)
       assert.equal(noSample.formatLossValue(null), text)

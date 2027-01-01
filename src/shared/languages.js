@@ -37,6 +37,11 @@ export const SUPPORTED_LANGUAGES = Object.freeze([
     code: 'es',
     nativeLabel: 'Español',
     browserAliases: Object.freeze(['es'])
+  }),
+  Object.freeze({
+    code: 'vi',
+    nativeLabel: 'Tiếng Việt',
+    browserAliases: Object.freeze(['vi'])
   })
 ])
 
@@ -62,7 +67,7 @@ export const normalizeLanguagePreference = (lang, fallback = AUTO_LANGUAGE) => {
 }
 
 // 支持通知文案的语种。与界面语言解耦：新增界面语言后，需在 src/services/notificationMessages.js 补齐文案再登记到这里。
-export const NOTIFICATION_LANGUAGE_CODES = Object.freeze(['zh', 'zh-TW', 'en', 'ja', 'id', 'fr', 'es'])
+export const NOTIFICATION_LANGUAGE_CODES = Object.freeze(['zh', 'zh-TW', 'en', 'ja', 'id', 'fr', 'es', 'vi'])
 export const DEFAULT_NOTIFICATION_LANGUAGE = 'zh'
 
 const NOTIFICATION_LANGUAGE_LOOKUP = Object.freeze(NOTIFICATION_LANGUAGE_CODES.reduce((map, code) => {

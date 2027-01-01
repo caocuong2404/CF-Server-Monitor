@@ -71,6 +71,13 @@ test('resource alert payloads are rendered in Spanish', () => {
   assert.equal(recovered.context.emoji, '✅');
 });
 
+test('resource alert payloads are rendered in Vietnamese', () => {
+  const [alert, recovered] = buildResourceAlertNotificationPayloads(netInAlert, netInAlert, { notification_language: 'vi' });
+  assert.equal(alert.context.event, 'Cảnh báo tải tài nguyên');
+  assert.equal(alert.msg, 'web-1  Tốc độ tải xuống 40.0 Mbps');
+  assert.equal(recovered.context.event, 'Tài nguyên đã phục hồi');
+});
+
 test('monthly traffic alert sends a Spanish Telegram message', async () => {
   clearSiteSettingsCache();
   const siteSettings = {

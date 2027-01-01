@@ -14,7 +14,8 @@ const LOCALE_LOADERS = Object.freeze({
   ja: () => import('./ja.js'),
   id: () => import('./id.js'),
   fr: () => import('./fr.js'),
-  es: () => import('./es.js')
+  es: () => import('./es.js'),
+  vi: () => import('./vi.js')
 })
 
 // 展示信息来自 shared/languages.js，这里只补上按需加载函数。

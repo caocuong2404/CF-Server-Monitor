@@ -88,7 +88,8 @@ test('ping node default names follow the active locale', () => {
     ja: ['電信', '聯通', '移動', 'ノード 1'],
     id: ['Telecom', 'Union Telecom', 'Mobile Telecom', 'Node 1'],
     fr: ['Télécom', 'Unicom', 'Mobile', 'Nœud 1'],
-    es: ['Telecom', 'Unicom', 'Mobile', 'Nodo 1']
+    es: ['Telecom', 'Unicom', 'Mobile', 'Nodo 1'],
+    vi: ['Viễn thông', 'Liên thông', 'Di động', 'Nút 1']
   }
 
   for (const code of LANGUAGE_CODES) {
